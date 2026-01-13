@@ -1,35 +1,36 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useState } from "react";
+import "./App.css";
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [ingredients, setIngredients] = useState("");
+  const [recipe, setRecipe] = useState("");
+
+  const generateRecipe = () => {
+    setRecipe("Your AI-generated recipe will appear here...");
+  };
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+    <div style={{ maxWidth: "600px", margin: "50px auto", textAlign: "center" }}>
+      <h1>🍲 AI Recipe Generator</h1>
+
+      <textarea
+        placeholder="Enter ingredients (e.g. rice, chicken, tomatoes)"
+        value={ingredients}
+        onChange={(e) => setIngredients(e.target.value)}
+        style={{ width: "100%", height: "100px", padding: "10px" }}
+      />
+
+      <br /><br />
+
+      <button onClick={generateRecipe} style={{ padding: "10px 20px" }}>
+        Generate Recipe
+      </button>
+
+      <div style={{ marginTop: "30px", whiteSpace: "pre-wrap" }}>
+        {recipe}
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    </div>
+  );
 }
 
-export default App
+export default App;
